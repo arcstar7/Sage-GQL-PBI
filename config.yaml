@@ -1,0 +1,18 @@
+# config.yaml
+sage_x3:
+  endpoint: "https://your-syracuse-server:8124/api1/v1/graphql"
+  auth_token: "YOUR_OAUTH_TOKEN_HERE" 
+
+extraction:
+  batch_size: 100
+  default_start_date: "2024-01-01T00:00:00Z"
+
+# SQL Server Connection Details
+database:
+  driver: "{ODBC Driver 17 for SQL Server}" # ****Ensure this driver is installed on the host machine****
+  server: "YOUR_SQL_SERVER_NAME"
+  database: "X3_DataWarehouse"
+  # Use Trusted_Connection=yes for Windows Auth, or provide uid/pwd below
+  trusted_connection: "yes" 
+  username: ""
+  password: ""

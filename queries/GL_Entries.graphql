@@ -1,0 +1,36 @@
+# queries/gl_entries.graphql
+query GetGLEntries($first: Int!, $after: String, $filterDate: String!) {
+  x3Finance {
+    accountingEntry {
+      query(
+        first: $first, 
+        after: $after, 
+        filter: "{_updateStamp: {_gt: \"$filterDate\"}}",
+        orderBy: "{_updateStamp: 1}" 
+      ) {
+        edges {
+          node {
+            company
+            site
+            documentType
+            documentNumber
+            accountingDate
+            currency
+            _updateStamp
+            # Pulling line-level detail within the header
+            lines {
+              lineNumber
+              account
+              amount
+              description
+            }
+          }
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+      }
+    }
+  }
+}
